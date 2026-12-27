@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Merve DURUŞ - Esmaül Hüsna Zikirmatik</title>
+
+    <!-- PWA & Mobil Uyumlu Meta Etiketleri -->
+    <meta name="theme-color" content="#064e3b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Merve DURUŞ">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="description" content="Merve DURUŞ - Esmaül Hüsna Zikirmatik PWA Uygulaması">
+
+    <!-- Uygulama İkonları -->
+    <link rel="icon" type="image/jpeg" href="mrv.jpg">
+    <link rel="apple-touch-icon" href="mrv.jpg">
+    <link id="dynamicManifest" rel="manifest">
+
+    <!-- Google Fonts: Inter & Amiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldDeep: '#064e3b',
+                        emeraldMain: '#047857',
+                        emeraldBright: '#10b981',
+                        creamLight: '#fdfbf7',
+                        creamWarm: '#f5f0e6',
+                        goldAccent: '#d4af37',
+                        goldSoft: '#c5a059'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Amiri', 'Georgia', 'serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Genel Dokunma & Seçim Ayarları */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            background-color: #fdfbf7;
+            background-image:
+                radial-gradient(circle at 12% 12%, rgba(6, 78, 59, 0.08) 0%, transparent 42%),
+                radial-gradient(circle at 88% 88%, rgba(212, 175, 55, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.04) 0%, transparent 60%);
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+        }
+
+        /* Ana Zümrüt Zikir Butonu */
+        .zikir-btn {
+            background: radial-gradient(circle at 32% 28%, #10b981 0%, #047857 48%, #064e3b 100%);
+            box-shadow:
+                0 20px 40px -12px rgba(6, 78, 59, 0.55),
+                0 8px 18px -6px rgba(4, 120, 87, 0.35),
+                inset 0 4px 14px rgba(255, 255, 255, 0.32),
+                inset 0 -10px 22px rgba(2, 44, 34, 0.7);
+            transition: transform 0.12s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.12s ease;
+        }
+
+        .zikir-btn:active,
+        .zikir-btn.is-pressed {
+            transform: scale(0.93);
+            box-shadow:
+                0 8px 20px -6px rgba(6, 78, 59, 0.55),
+                inset 0 6px 18px rgba(2, 44, 34, 0.75);
+        }
+
+        /* Çok Katmanlı Sis / Duman (Mist) Yayılma Efekti */
+        @keyframes mistExpand {
+            0% {
+                transform: translate(-50%, -50%) scale(0.45) translate(0px, 0px);
+                opacity: 0.78;
+            }
+            40% {
+                opacity: 0.48;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(2.9) translate(var(--drift-x, 0px), var(--drift-y, -30px));
+                opacity: 0;
+            }
+        }
+
+        .mist-cloud {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border-radius: 9999px;
+            pointer-events: none;
+            will-change: transform, opacity;
+            animation: mistExpand var(--mist-duration, 1.7s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* İnce Dışa Yayılan Işık Halkası */
+        @keyframes softRing {
+            0% {
+                transform: translate(-50%, -50%) scale(0.92);
+                opacity: 0.65;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1.85);
+                opacity: 0;
+            }
+        }
+
+        .mist-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            border-radius: 9999px;
+            border: 2px solid rgba(212, 175, 55, 0.55);
+            pointer-events: none;
+            animation: softRing 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Esmaül Hüsna Metin Geçiş Animasyonu */
+        @keyframes fadeSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-esma {
+            animation: fadeSlideUp 0.38s ease-out forwards;
+        }
+
+        /* Açılış İntrosu Yükleme Çubuğu */
+        @keyframes progressFill {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        .splash-progress {
+            animation: progressFill 2.5s linear forwards;
+        }
+
+        .splash-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.03);
+        }
+
+        /* İnce Altın Çizgi Parıltısı */
+        .gold-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.7) 50%, transparent 100%);
+        }
+    </style>
+</head>
+<body class="text-emeraldDeep flex flex-col justify-between antialiased">
+
+    <!-- 1. AÇILIŞ İNTROSU (SPLASH SCREEN) -->
+    <div id="splashScreen"
+         role="button"
+         tabindex="0"
+         aria-label="Açılış ekranını kapat"
+         class="fixed inset-0 z-50 flex flex-col items-center justify-center cursor-pointer transition-all duration-700 ease-in-out px-6"
+         style="background: linear-gradient(155deg, #064e3b 0%, #047857 52%, #f5f0e6 145%);">
+
+        <!-- İnce Altın İç Çerçeve -->
+        <div class="absolute inset-4 sm:inset-6 border border-goldAccent/35 rounded-3xl pointer-events-none"></div>
+
+        <!-- Yuvarlak Altın ve Zümrüt Çerçeveli Portre (merve_3.jpg) -->
+        <div class="relative mb-6">
+            <div class="absolute -inset-2.5 rounded-full border border-goldAccent/55 animate-pulse"></div>
+            <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-full p-1.5 bg-gradient-to-tr from-goldAccent via-creamLight to-emeraldBright shadow-2xl">
+                <img src="merve_3.jpg"
+                     alt="Merve DURUŞ"
+                     class="w-full h-full object-cover object-top rounded-full border-2 border-emeraldDeep/40 bg-emeraldDeep">
+            </div>
+        </div>
+
+        <!-- Uygulama Başlığı -->
+        <h1 class="font-serif text-4xl font-bold text-creamLight tracking-wide drop-shadow-md text-center">
+            Merve DURUŞ
+        </h1>
+        <p class="text-creamWarm/90 text-xs sm:text-sm tracking-[0.22em] uppercase mt-2 font-light text-center">
+            Esmaül Hüsna Zikirmatik
+        </p>
+
+        <!-- İlerleme Çubuğu -->
+        <div class="w-48 h-1 bg-white/20 rounded-full overflow-hidden mt-8">
+            <div class="h-full bg-gradient-to-r from-goldAccent via-creamLight to-goldAccent splash-progress rounded-full"></div>
+        </div>
+
+        <span class="text-creamLight/70 text-xs mt-4 font-light">
+            Başlamak için dokunun
+        </span>
+    </div>
+
+    <!-- 2. ÜST BAŞLIK (HEADER) -->
+    <header class="w-full max-w-md mx-auto px-5 pt-4 pb-2 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <!-- Küçük Yuvarlak İkon: mrv.jpg -->
+            <div class="w-10 h-10 rounded-full p-0.5 bg-gradient-to-tr from-goldAccent to-emeraldMain shadow-md shrink-0">
+                <img src="mrv.jpg"
+                     alt="Merve DURUŞ İkon"
+                     onerror="this.style.display='none'; document.getElementById('headerIconFallback').classList.remove('hidden');"
+                     class="w-full h-full object-cover rounded-full">
+                <div id="headerIconFallback"
+                     class="hidden w-full h-full rounded-full bg-emeraldDeep text-creamLight flex items-center justify-center font-serif font-bold text-sm">
+                    M
+                </div>
+            </div>
+            <div>
+                <h1 class="font-serif font-bold text-xl leading-tight text-emeraldDeep">Merve DURUŞ</h1>
+                <p class="text-[11px] font-medium text-emeraldMain/85 tracking-wider uppercase">Esmaül Hüsna</p>
+            </div>
+        </div>
+
+        <!-- Sağ Kontrol Butonları -->
+        <div class="flex items-center gap-2">
+            <!-- Android PWA Kurulum Butonu (beforeinstallprompt tetiklenirse görünür) -->
+            <button id="headerInstallBtn"
+                    type="button"
+                    title="Uygulamayı Yükle"
+                    class="hidden h-10 px-3 rounded-full bg-emeraldMain text-creamLight text-xs font-semibold items-center gap-1.5 shadow-sm hover:bg-emeraldDeep active:scale-95 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+                </svg>
+                <span>Yükle</span>
+            </button>
+
+            <!-- Titreşim Aç/Kapat -->
+            <button id="vibrateToggleBtn"
+                    type="button"
+                    title="Titreşim Aç/Kapat"
+                    aria-label="Titreşim Aç veya Kapat"
+                    class="w-10 h-10 rounded-full bg-creamWarm hover:bg-white border border-goldSoft/40 flex items-center justify-center text-emeraldDeep transition shadow-sm active:scale-95">
+                <svg id="vibrateIconOn" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 9v6M20 9v6" />
+                </svg>
+                <svg id="vibrateIconOff" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18" />
+                </svg>
+            </button>
+
+            <!-- Sıfırla Butonu -->
+            <button id="resetOpenBtn"
+                    type="button"
+                    title="Sayacı Sıfırla"
+                    aria-label="Sayacı Sıfırla"
+                    class="w-10 h-10 rounded-full bg-creamWarm hover:bg-white border border-goldSoft/40 flex items-center justify-center text-emeraldDeep transition shadow-sm active:scale-95">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- 3. ANA İÇERİK -->
+    <main class="flex-1 w-full max-w-md mx-auto px-5 py-2 flex flex-col items-center justify-between gap-4">
+
+        <!-- İSLAMİ MOTİFLİ (RUB EL HİZB - 8 KÖŞELİ YILDIZ) SAYAÇ -->
+        <div class="relative w-36 h-36 sm:w-40 sm:h-40 flex items-center justify-center mt-1">
+            <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-md" aria-hidden="true">
+                <!-- Dış Kare 1 -->
+                <rect x="34" y="34" width="132" height="132" rx="10" fill="#047857" stroke="#d4af37" stroke-width="3.5" />
+                <!-- Dış Kare 2 (45 Derece Döndürülmüş) -->
+                <rect x="34" y="34" width="132" height="132" rx="10" fill="#064e3b" stroke="#d4af37" stroke-width="3.5" transform="rotate(45 100 100)" />
+                <!-- İç Krem Çember -->
+                <circle cx="100" cy="100" r="56" fill="#fdfbf7" stroke="#d4af37" stroke-width="2" />
+                <circle cx="100" cy="100" r="49" fill="none" stroke="#047857" stroke-width="1" stroke-dasharray="3 3" opacity="0.45" />
+            </svg>
+
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="text-[10px] font-semibold tracking-[0.2em] text-emeraldMain/75 uppercase mb-0.5">Toplam</span>
+                <span id="counterDisplay" class="font-sans text-4xl font-bold text-emeraldDeep tabular-nums leading-none">
+                    0
+                </span>
+            </div>
+        </div>
+
+        <!-- ESMAÜL HÜSNA GÖSTERİM KARTI -->
+        <section class="w-full bg-white/80 backdrop-blur-sm border border-goldSoft/40 rounded-3xl p-5 shadow-sm text-center min-h-[144px] flex flex-col justify-center relative">
+            <!-- Sıra Rozeti -->
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-emeraldDeep text-creamLight text-xs font-semibold px-4 py-0.5 rounded-full border border-goldAccent/70 shadow-sm tracking-wide">
+                <span id="esmaIndexBadge">1 / 99</span>
+            </div>
+
+            <div id="esmaContainer" class="animate-esma mt-1">
+                <h2 id="esmaName" class="font-serif text-3xl font-bold text-emeraldDeep mb-1.5 leading-snug">
+                    Allah (C.C.)
+                </h2>
+                <div class="gold-divider w-24 mx-auto mb-2.5"></div>
+                <p id="esmaMeaning" class="text-sm sm:text-[15px] text-emeraldDeep/85 leading-relaxed font-normal">
+                    Bütün eksikliklerden uzak, eşi benzeri bulunmayan, bütün isimleri kapsayan tek isim, tek ilah. İsimlerin sultanı.
+                </p>
+            </div>
+        </section>
+
+        <!-- MERKEZ ZÜMRÜT ZİKİR BUTONU (SİS GİBİ YAYILAN EFEKT) -->
+        <div class="relative flex items-center justify-center my-4 sm:my-5 w-48 h-48 sm:w-52 sm:h-52">
+            <!-- Sis / Duman (Mist) Katmanı -->
+            <div id="mistContainer" class="absolute inset-0 pointer-events-none overflow-visible"></div>
+
+            <!-- Ana Buton -->
+            <button id="zikirButton"
+                    type="button"
+                    aria-label="Zikir Çek"
+                    class="zikir-btn relative z-10 w-44 h-44 sm:w-48 sm:h-48 rounded-full flex flex-col items-center justify-center text-creamLight cursor-pointer focus:outline-none border-4 border-goldAccent/50">
+                <span class="absolute inset-3 rounded-full border border-white/20 pointer-events-none"></span>
+
+                <!-- Zarif 8 Köşeli Yıldız Sembolü -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 mb-1 text-goldAccent opacity-95" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2z" />
+                    <path d="M12 5l1.4 3.6L17 10l-3.6 1.4L12 15l-1.4-3.6L7 10l3.6-1.4L12 5z" fill="#fdfbf7" opacity="0.35" />
+                </svg>
+
+                <span class="font-serif text-2xl font-bold tracking-wider drop-shadow-sm">
+                    Zikir Çek
+                </span>
+                <span class="text-[10px] tracking-[0.22em] uppercase text-creamWarm/85 mt-1">
+                    Dokun
+                </span>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- 4. ALT BİLGİ & PWA İPUÇLARI -->
+    <footer class="w-full max-w-md mx-auto px-5 pb-4 pt-1 text-center space-y-2">
+        <!-- iOS Safari Ana Ekrana Ekle İpucu -->
+        <div id="iosInstallHint" class="hidden bg-white/85 backdrop-blur-sm border border-goldSoft/40 rounded-2xl px-4 py-2.5 text-[11px] text-emeraldDeep/90 shadow-sm flex items-center justify-between gap-2 text-left">
+            <span>
+                iPhone'da uygulama olarak kullanmak için <span class="font-semibold">Paylaş</span> simgesine dokunup <span class="font-semibold">"Ana Ekrana Ekle"</span>yi seçin.
+            </span>
+            <button id="dismissIosHintBtn" type="button" class="text-emeraldMain font-bold px-2 py-1 text-xs shrink-0">Kapat</button>
+        </div>
+
+        <p class="text-[11px] text-emeraldDeep/55 font-medium tracking-wide">
+            Merve DURUŞ • İlerleme otomatik kaydedilir
+        </p>
+    </footer>
+
+    <!-- 5. SIFIRLAMA ONAY PENCERESİ (alert/confirm kullanmadan özel modal) -->
+    <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-emeraldDeep/50 backdrop-blur-sm p-5">
+        <div class="bg-creamLight border-2 border-goldSoft/50 rounded-3xl p-6 w-full max-w-xs shadow-2xl text-center">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-emeraldMain/10 text-emeraldMain flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-emeraldDeep mb-1">Sayacı Sıfırla</h3>
+            <p class="text-sm text-emeraldDeep/75 mb-5">
+                Zikir sayacını ve Esmaül Hüsna sırasını sıfırlamak istediğinize emin misiniz?
+            </p>
+            <div class="flex gap-3">
+                <button id="cancelResetBtn"
+                        type="button"
+                        class="flex-1 py-2.5 px-4 rounded-xl bg-creamWarm text-emeraldDeep font-semibold text-sm hover:bg-white border border-goldSoft/30 transition">
+                    İptal
+                </button>
+                <button id="confirmResetBtn"
+                        type="button"
+                        class="flex-1 py-2.5 px-4 rounded-xl bg-emeraldDeep text-creamLight font-semibold text-sm hover:bg-emeraldMain transition shadow-sm">
+                    Sıfırla
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // 99 Esmaül Hüsna Tam Listesi (Birebir)
+            const esmaList = [
+                { name: "Allah (C.C.)", meaning: "Bütün eksikliklerden uzak, eşi benzeri bulunmayan, bütün isimleri kapsayan tek isim, tek ilah. İsimlerin sultanı." },
+                { name: "Er-Rahmân", meaning: "Dünyadaki bütün yaratılmışlara merhamet eden." },
+                { name: "Er-Rahîm", meaning: "Ahirette, müminlere sonsuz ihsanda, lütufta ve ikramda bulunan." },
+                { name: "El-Melik", meaning: "Kainatın sahibi, mülk ve saltanatı sürekli olan." },
+                { name: "El-Kuddûs", meaning: "Her türlü eksiklikten uzak olan." },
+                { name: "Es-Selâm", meaning: "Her tehlikeden selamete çıkaran." },
+                { name: "El-Mü'min", meaning: "Güven veren, koruyan." },
+                { name: "El-Müheymin", meaning: "Her şeyi gören gözeten." },
+                { name: "El-Azîz", meaning: "İzzet sahibi, her şeyin galibi." },
+                { name: "El-Cebbâr", meaning: "Kudret ve azamet sahibi." },
+                { name: "El-Mütekebbir", meaning: "Büyüklükte eşi ve benzeri olmayan." },
+                { name: "El-Hâlık", meaning: "Yaratan." },
+                { name: "El-Bâri", meaning: "Her şeyi uyumlu ve kusursuz yaratan." },
+                { name: "El-Musavvir", meaning: "Varlıklara şekillerini veren." },
+                { name: "El-Gaffâr", meaning: "Çok mağfiret eden." },
+                { name: "El-Kahhâr", meaning: "Her şeye hakim ve galip olan." },
+                { name: "El-Vehhâb", meaning: "Karşılıksız hibeler veren." },
+                { name: "Er-Rezzâk", meaning: "Rızkını veren." },
+                { name: "El-Fettâh", meaning: "Darlıktan kurtaran." },
+                { name: "El-Alîm", meaning: "Her şeyi en küçük detaylarını bilen." },
+                { name: "El-Kâbıd", meaning: "Dilediğine darlık veren." },
+                { name: "El-Bâsıt", meaning: "Dilediğine bolluk veren." },
+                { name: "El-Hâfıd", meaning: "Dereceleri alçaltan." },
+                { name: "Er-Râfi", meaning: "Şeref vererek yükselten." },
+                { name: "El-Mu'ız", meaning: "Dilediğini aziz eden." },
+                { name: "El-Müzil", meaning: "Dilediğini zillete düşüren." },
+                { name: "Es-Semi", meaning: "Her şeyi işiten." },
+                { name: "El-Basîr", meaning: "Her şeyi en iyi gören." },
+                { name: "El-Hakem", meaning: "Mutlak hakim olan. Hikmetle hükmeden." },
+                { name: "El-Adl", meaning: "Mutlak adil olan." },
+                { name: "El-Latîf", meaning: "Bütün incelikleri bilen." },
+                { name: "El-Habîr", meaning: "Her şeyden haberdar." },
+                { name: "El-Halîm", meaning: "Cezada, acele etmeyen." },
+                { name: "El-Azîm", meaning: "Pek yüce." },
+                { name: "El-Gafûr", meaning: "Mağfireti bol." },
+                { name: "Eş-Şekûr", meaning: "Çok sevap veren." },
+                { name: "El-Aliyy", meaning: "Yüceler yücesi." },
+                { name: "El-Kebîr", meaning: "Çok büyük olan." },
+                { name: "El-Hafîz", meaning: "Her şeyi koruyan." },
+                { name: "El-Mukît", meaning: "Her yaratılmışın rızkını veren." },
+                { name: "El-Hasîb", meaning: "Kulların hesabını gören." },
+                { name: "El-Celîl", meaning: "Azamet sahibi olan." },
+                { name: "El-Kerîm", meaning: "Çok ikram eden." },
+                { name: "Er-Rakîb", meaning: "Her an gören gözeten." },
+                { name: "El-Mucîb", meaning: "Duaları kabul eden." },
+                { name: "El-Vâsi", meaning: "İlmi ile her şeyi kuşatan." },
+                { name: "El-Hakîm", meaning: "Her işi hikmetli." },
+                { name: "El-Vedûd", meaning: "Kullarını seven, sevilmeye en layık olan." },
+                { name: "El-Mecîd", meaning: "Övgüye layık bulunan." },
+                { name: "El-Bâis", meaning: "Ölüleri dirilten." },
+                { name: "Eş-Şehîd", meaning: "Her yerde her zaman hazır olan." },
+                { name: "El-Hakk", meaning: "Var olan, hakkı gösteren." },
+                { name: "El-Vekîl", meaning: "Kendisine tevekkül edenlerin her işini yoluna koyan." },
+                { name: "El-Kaviyy", meaning: "Kudreti en üstün." },
+                { name: "El-Metîn", meaning: "Çok güçlü." },
+                { name: "El-Veliyy", meaning: "İnananların dostu." },
+                { name: "El-Hamîd", meaning: "Hamd ve senaya layık olan." },
+                { name: "El-Muhsî", meaning: "Tüm varlıkların sayısını bilen." },
+                { name: "El-Mübdi", meaning: "Örneksiz yaratan." },
+                { name: "El-Muîd", meaning: "Yeniden diriten." },
+                { name: "El-Muhyî", meaning: "Can veren." },
+                { name: "El-Mümît", meaning: "Ölümü yaratan." },
+                { name: "El-Hayy", meaning: "Sonsuz hayat sahibi." },
+                { name: "El-Kayyûm", meaning: "Varlıkları diri tutan." },
+                { name: "El-Vâcid", meaning: "İstediğini bulan." },
+                { name: "El-Macîd", meaning: "Kadri ve şanı büyük." },
+                { name: "El-Vâhid", meaning: "Fiillerinde, sıfatlarında ve zatında eşi benzeri olmayan." },
+                { name: "Es-Samed", meaning: "Herkesin muhtaç olduğu." },
+                { name: "El-Kâdir", meaning: "Dilediğini yapan." },
+                { name: "El-Muktedir", meaning: "Dilediği gibi tasarruf eden." },
+                { name: "El-Mukaddim", meaning: "Dilediğini yükselten." },
+                { name: "El-Muahhir", meaning: "Dilediğini alçaltan." },
+                { name: "El-Evvel", meaning: "Ezeli olan." },
+                { name: "El-Âhir", meaning: "Ebedi olan." },
+                { name: "El-Zâhir", meaning: "Varlığı açık olan." },
+                { name: "El-Bâtın", meaning: "Yüceliği gizli olan." },
+                { name: "El-Vâlî", meaning: "Kainatı idare eden." },
+                { name: "El-Müteâlî", meaning: "Yüce olan." },
+                { name: "El-Berr", meaning: "İyilik ve ihsanı bol." },
+                { name: "Et-Tevvâb", meaning: "Günahları bağışlayan." },
+                { name: "El-Müntekim", meaning: "İntikam alan." },
+                { name: "El-Afüvv", meaning: "Affı çok olan." },
+                { name: "Er-Raûf", meaning: "Çok merhametli." },
+                { name: "Mâlik-ül Mülk", meaning: "Her varlığın sahibi." },
+                { name: "Zül-Celâli vel ikrâm", meaning: "Celal, azamet sahibi." },
+                { name: "El-Muksit", meaning: "Her işi birbirine denk yapan." },
+                { name: "El-Câmi", meaning: "Mahşerde bir araya toplayan." },
+                { name: "El-Ganiyy", meaning: "İhtiyacı olmayan." },
+                { name: "El-Mugnî", meaning: "Müstağni kılan." },
+                { name: "El-Mâni", meaning: "Dilemediği şeyi engelleyen." },
+                { name: "Ed-Dârr", meaning: "Zarar verenleri yaratan." },
+                { name: "En-Nâfi", meaning: "Fayda verenleri yaratan." },
+                { name: "En-Nûr", meaning: "Alemleri nurlandıran." },
+                { name: "El-Hâdî", meaning: "Hidayet veren." },
+                { name: "El-Bedî", meaning: "Eşsiz yaratan." },
+                { name: "El-Bâkî", meaning: "Ebedi olan." },
+                { name: "El-Vâris", meaning: "Her şeyin asıl sahibi olan." },
+                { name: "Er-Reşîd", meaning: "Doğru yolu gösteren." },
+                { name: "Es-Sabûr", meaning: "Cezada acele etmeyen." }
+            ];
+
+            document.addEventListener("DOMContentLoaded", function () {
+                // Uygulama Durumu (State)
+                let count = 0;
+                let currentIndex = 0;
+                let vibEnabled = true;
+                let deferredPrompt = null;
+
+                // DOM Referansları
+                const splashScreen = document.getElementById("splashScreen");
+                const counterDisplay = document.getElementById("counterDisplay");
+                const esmaName = document.getElementById("esmaName");
+                const esmaMeaning = document.getElementById("esmaMeaning");
+                const esmaIndexBadge = document.getElementById("esmaIndexBadge");
+                const esmaContainer = document.getElementById("esmaContainer");
+                const mistContainer = document.getElementById("mistContainer");
+                const zikirButton = document.getElementById("zikirButton");
+
+                const vibrateToggleBtn = document.getElementById("vibrateToggleBtn");
+                const vibrateIconOn = document.getElementById("vibrateIconOn");
+                const vibrateIconOff = document.getElementById("vibrateIconOff");
+
+                const resetOpenBtn = document.getElementById("resetOpenBtn");
+                const resetModal = document.getElementById("resetModal");
+                const cancelResetBtn = document.getElementById("cancelResetBtn");
+                const confirmResetBtn = document.getElementById("confirmResetBtn");
+
+                const headerInstallBtn = document.getElementById("headerInstallBtn");
+                const iosInstallHint = document.getElementById("iosInstallHint");
+                const dismissIosHintBtn = document.getElementById("dismissIosHintBtn");
+
+                // 1. Dinamik Web App Manifest (Güvenli try/catch ile)
+                function setupDynamicManifest() {
+                    try {
+                        const manifestData = {
+                            name: "Merve DURUŞ - Esmaül Hüsna Zikirmatik",
+                            short_name: "Merve DURUŞ",
+                            start_url: ".",
+                            display: "standalone",
+                            background_color: "#064e3b",
+                            theme_color: "#064e3b",
+                            icons: [
+                                { src: "mrv.jpg", sizes: "192x192", type: "image/jpeg" },
+                                { src: "mrv.jpg", sizes: "512x512", type: "image/jpeg" }
+                            ]
+                        };
+                        const blob = new Blob([JSON.stringify(manifestData)], { type: "application/json" });
+                        const manifestUrl = URL.createObjectURL(blob);
+                        const linkEl = document.getElementById("dynamicManifest");
+                        if (linkEl) {
+                            linkEl.setAttribute("href", manifestUrl);
+                        }
+                    } catch (err) {
+                        // Kısıtlı önizleme ortamlarında sessizce geç
+                    }
+                }
+
+                // 2. Service Worker Kaydı (Güvenli try/catch ile)
+                function setupServiceWorker() {
+                    try {
+                        if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+                            const swCode = "self.addEventListener('install', function(){ self.skipWaiting(); }); self.addEventListener('fetch', function(e){ e.respondWith(fetch(e.request).catch(function(){ return caches.match(e.request); })); });";
+                            const swBlob = new Blob([swCode], { type: "application/javascript" });
+                            const swUrl = URL.createObjectURL(swBlob);
+                            navigator.serviceWorker.register(swUrl).catch(function () {
+                                // Sandbox/iframe kısıtlamalarında hata fırlatmasın
+                            });
+                        }
+                    } catch (err) {
+                        // Sessizce geç
+                    }
+                }
+
+                // 3. LocalStorage Yardımcıları
+                function loadProgress() {
+                    try {
+                        const savedCount = localStorage.getItem("merve_durus_count");
+                        const savedIndex = localStorage.getItem("merve_durus_index");
+                        const savedVib = localStorage.getItem("merve_durus_vib");
+
+                        if (savedCount !== null) {
+                            const parsedCount = parseInt(savedCount, 10);
+                            if (!isNaN(parsedCount) && parsedCount >= 0) {
+                                count = parsedCount;
+                            }
+                        }
+                        if (savedIndex !== null) {
+                            const parsedIndex = parseInt(savedIndex, 10);
+                            if (!isNaN(parsedIndex) && parsedIndex >= 0) {
+                                currentIndex = parsedIndex % esmaList.length;
+                            }
+                        }
+                        if (savedVib !== null) {
+                            vibEnabled = savedVib === "true";
+                        }
+                    } catch (err) {
+                        // Depolama erişilemiyorsa varsayılanlarla devam et
+                    }
+                    updateVibrationIcons();
+                }
+
+                function saveProgress() {
+                    try {
+                        localStorage.setItem("merve_durus_count", String(count));
+                        localStorage.setItem("merve_durus_index", String(currentIndex));
+                        localStorage.setItem("merve_durus_vib", String(vibEnabled));
+                    } catch (err) {
+                        // Sessizce geç
+                    }
+                }
+
+                // 4. Arayüz Güncelleme
+                function updateUI(shouldAnimate) {
+                    counterDisplay.textContent = String(count);
+
+                    const safeIndex = currentIndex % esmaList.length;
+                    const item = esmaList[safeIndex];
+                    esmaName.textContent = item.name;
+                    esmaMeaning.textContent = item.meaning;
+                    esmaIndexBadge.textContent = (safeIndex + 1) + " / " + esmaList.length;
+
+                    if (shouldAnimate) {
+                        esmaContainer.classList.remove("animate-esma");
+                        void esmaContainer.offsetWidth;
+                        esmaContainer.classList.add("animate-esma");
+                    }
+                }
+
+                function updateVibrationIcons() {
+                    if (vibEnabled) {
+                        vibrateIconOn.classList.remove("hidden");
+                        vibrateIconOff.classList.add("hidden");
+                    } else {
+                        vibrateIconOn.classList.add("hidden");
+                        vibrateIconOff.classList.remove("hidden");
+                    }
+                }
+
+                // 5. Açılış İntrosu Kapatma
+                function closeSplash() {
+                    if (!splashScreen || splashScreen.classList.contains("splash-hidden")) {
+                        return;
+                    }
+                    splashScreen.classList.add("splash-hidden");
+                    setTimeout(function () {
+                        splashScreen.style.display = "none";
+                    }, 700);
+                }
+
+                if (splashScreen) {
+                    splashScreen.addEventListener("click", closeSplash);
+                    splashScreen.addEventListener("keydown", function (e) {
+                        if (e.key === "Enter" || e.key === " ") {
+                            closeSplash();
+                        }
+                    });
+                    setTimeout(closeSplash, 2500);
+                }
+
+                // 6. Çok Katmanlı Zümrüt Sis / Duman (Mist) Efekti
+                function spawnMistEffect() {
+                    if (!mistContainer) return;
+
+                    // İnce altın halka
+                    const ring = document.createElement("div");
+                    ring.className = "mist-ring";
+                    mistContainer.appendChild(ring);
+                    ring.addEventListener("animationend", function () {
+                        ring.remove();
+                    });
+
+                    // 3 Katmanlı Sis Bulutları (Zümrüt, Yeşim, Altın-Krem)
+                    const palettes = [
+                        "radial-gradient(circle, rgba(6, 78, 59, 0.8) 0%, rgba(4, 120, 87, 0.45) 45%, rgba(4, 120, 87, 0) 76%)",
+                        "radial-gradient(circle, rgba(16, 185, 129, 0.7) 0%, rgba(4, 120, 87, 0.35) 50%, rgba(4, 120, 87, 0) 78%)",
+                        "radial-gradient(circle, rgba(212, 175, 55, 0.5) 0%, rgba(245, 240, 230, 0.35) 48%, rgba(253, 251, 247, 0) 76%)"
+                    ];
+
+                    palettes.forEach(function (bg, idx) {
+                        const cloud = document.createElement("div");
+                        cloud.className = "mist-cloud";
+
+                        const size = 175 + Math.random() * 65;
+                        const driftX = (Math.random() - 0.5) * 90;
+                        const driftY = -20 - Math.random() * 55;
+                        const blurPx = 22 + idx * 8;
+                        const duration = 1.45 + idx * 0.25;
+
+                        cloud.style.width = size + "px";
+                        cloud.style.height = size + "px";
+                        cloud.style.background = bg;
+                        cloud.style.filter = "blur(" + blurPx + "px)";
+                        cloud.style.setProperty("--drift-x", driftX + "px");
+                        cloud.style.setProperty("--drift-y", driftY + "px");
+                        cloud.style.setProperty("--mist-duration", duration + "s");
+
+                        mistContainer.appendChild(cloud);
+
+                        cloud.addEventListener("animationend", function () {
+                            cloud.remove();
+                        });
+                    });
+                }
+
+                // 7. Ana Zikir Butonu Tıklama İşlevi
+                function handleZikir() {
+                    try {
+                        if (vibEnabled && navigator.vibrate) {
+                            navigator.vibrate(40);
+                        }
+                    } catch (err) {
+                        // Titreşim desteklenmiyorsa sessizce geç
+                    }
+
+                    spawnMistEffect();
+
+                    count += 1;
+                    if (count > 1) {
+                        currentIndex = (currentIndex + 1) % esmaList.length;
+                    } else {
+                        currentIndex = 0;
+                    }
+
+                    saveProgress();
+                    updateUI(true);
+                }
+
+                if (zikirButton) {
+                    zikirButton.addEventListener("click", handleZikir);
+                }
+
+                // 8. Titreşim Aç/Kapat Butonu
+                if (vibrateToggleBtn) {
+                    vibrateToggleBtn.addEventListener("click", function () {
+                        vibEnabled = !vibEnabled;
+                        updateVibrationIcons();
+                        saveProgress();
+                        try {
+                            if (vibEnabled && navigator.vibrate) {
+                                navigator.vibrate(25);
+                            }
+                        } catch (err) {
+                            // Sessizce geç
+                        }
+                    });
+                }
+
+                // 9. Sıfırlama Modal Kontrolü
+                function openResetModal() {
+                    resetModal.classList.remove("hidden");
+                    resetModal.classList.add("flex");
+                }
+
+                function closeResetModal() {
+                    resetModal.classList.add("hidden");
+                    resetModal.classList.remove("flex");
+                }
+
+                if (resetOpenBtn) resetOpenBtn.addEventListener("click", openResetModal);
+                if (cancelResetBtn) cancelResetBtn.addEventListener("click", closeResetModal);
+                if (resetModal) {
+                    resetModal.addEventListener("click", function (e) {
+                        if (e.target === resetModal) {
+                            closeResetModal();
+                        }
+                    });
+                }
+
+                if (confirmResetBtn) {
+                    confirmResetBtn.addEventListener("click", function () {
+                        count = 0;
+                        currentIndex = 0;
+                        saveProgress();
+                        updateUI(true);
+                        closeResetModal();
+                        try {
+                            if (vibEnabled && navigator.vibrate) {
+                                navigator.vibrate([30, 50, 30]);
+                            }
+                        } catch (err) {
+                            // Sessizce geç
+                        }
+                    });
+                }
+
+                // 10. PWA Kurulum (Android & iOS)
+                window.addEventListener("beforeinstallprompt", function (e) {
+                    e.preventDefault();
+                    deferredPrompt = e;
+                    if (headerInstallBtn) {
+                        headerInstallBtn.classList.remove("hidden");
+                        headerInstallBtn.classList.add("flex");
+                    }
+                });
+
+                if (headerInstallBtn) {
+                    headerInstallBtn.addEventListener("click", async function () {
+                        if (!deferredPrompt) return;
+                        try {
+                            deferredPrompt.prompt();
+                            await deferredPrompt.userChoice;
+                        } catch (err) {
+                            // Sessizce geç
+                        }
+                        deferredPrompt = null;
+                        headerInstallBtn.classList.add("hidden");
+                        headerInstallBtn.classList.remove("flex");
+                    });
+                }
+
+                // iOS Safari İpucu
+                try {
+                    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+                    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+                    const iosDismissed = localStorage.getItem("merve_durus_ios_hint_dismissed") === "true";
+
+                    if (isIOS && !isStandalone && !iosDismissed && iosInstallHint) {
+                        iosInstallHint.classList.remove("hidden");
+                    }
+                    if (dismissIosHintBtn) {
+                        dismissIosHintBtn.addEventListener("click", function () {
+                            iosInstallHint.classList.add("hidden");
+                            try {
+                                localStorage.setItem("merve_durus_ios_hint_dismissed", "true");
+                            } catch (err) {
+                                // Sessizce geç
+                            }
+                        });
+                    }
+                } catch (err) {
+                    // Sessizce geç
+                }
+
+                // Başlangıç Kurulumu
+                setupDynamicManifest();
+                setupServiceWorker();
+                loadProgress();
+                updateUI(false);
+            });
+        })();
+    </script>
+</body>
+</html>
