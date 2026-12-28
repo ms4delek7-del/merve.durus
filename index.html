@@ -228,17 +228,22 @@
     <!-- 2. ÜST BAŞLIK (HEADER) -->
     <header class="w-full max-w-md mx-auto px-5 pt-4 pb-2 flex items-center justify-between">
         <div class="flex items-center gap-3">
-            <!-- Küçük Yuvarlak İkon: mrv.jpg -->
-            <div class="w-10 h-10 rounded-full p-0.5 bg-gradient-to-tr from-goldAccent to-emeraldMain shadow-md shrink-0">
+            <!-- Küçük Yuvarlak İkon: mrv.jpg (Tıklanabilir - Dualar Modalını Açar) -->
+            <button id="openPrayersBtn"
+                    type="button"
+                    title="Ayetel Kürsi ve Nas Suresi'ni Oku"
+                    aria-label="Ayetel Kürsi ve Nas Suresi'ni Oku"
+                    class="group relative w-10 h-10 rounded-full p-0.5 bg-gradient-to-tr from-goldAccent to-emeraldMain shadow-md shrink-0 cursor-pointer transition transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-goldAccent/60">
+                <span class="absolute -inset-0.5 rounded-full border border-goldAccent/50 opacity-75 animate-pulse pointer-events-none"></span>
                 <img src="mrv.jpg"
                      alt="Merve DURUŞ İkon"
                      onerror="this.style.display='none'; document.getElementById('headerIconFallback').classList.remove('hidden');"
-                     class="w-full h-full object-cover rounded-full">
+                     class="w-full h-full object-cover rounded-full relative z-10">
                 <div id="headerIconFallback"
-                     class="hidden w-full h-full rounded-full bg-emeraldDeep text-creamLight flex items-center justify-center font-serif font-bold text-sm">
+                     class="hidden w-full h-full rounded-full bg-emeraldDeep text-creamLight flex items-center justify-center font-serif font-bold text-sm relative z-10">
                     M
                 </div>
-            </div>
+            </button>
             <div>
                 <h1 class="font-serif font-bold text-xl leading-tight text-emeraldDeep">Merve DURUŞ</h1>
                 <p class="text-[11px] font-medium text-emeraldMain/85 tracking-wider uppercase">Esmaül Hüsna</p>
@@ -399,6 +404,141 @@
         </div>
     </div>
 
+    <!-- 6. AYETEL KÜRSİ & NAS SURESİ MODALI -->
+    <div id="prayersModal"
+         class="fixed inset-0 z-50 hidden items-center justify-center bg-emeraldDeep/60 backdrop-blur-sm p-4 sm:p-6"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="prayersModalTitle">
+        <div class="bg-creamLight border-2 border-goldSoft/60 rounded-3xl w-full max-w-md max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <!-- Modal Başlık -->
+            <div class="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-emeraldDeep to-emeraldMain text-creamLight border-b border-goldAccent/40 shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-goldAccent shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2z" />
+                    </svg>
+                    <h3 id="prayersModalTitle" class="font-serif text-xl font-bold tracking-wide">Ayetel Kürsi, Felak &amp; Nas</h3>
+                </div>
+                <button id="closePrayersBtn"
+                        type="button"
+                        aria-label="Kapat"
+                        class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-creamLight transition active:scale-95">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Sekmeler (Tabs) -->
+            <div class="flex gap-1.5 sm:gap-2 p-2.5 sm:p-3 bg-creamWarm border-b border-goldSoft/30 shrink-0">
+                <button id="tabAyetelKursi"
+                        type="button"
+                        class="flex-1 py-2 px-1.5 sm:px-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-emeraldDeep text-creamLight shadow-sm whitespace-nowrap">
+                    Ayetel Kürsi
+                </button>
+                <button id="tabFelakSuresi"
+                        type="button"
+                        class="flex-1 py-2 px-1.5 sm:px-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-white/70 text-emeraldDeep border border-goldSoft/40 hover:bg-white whitespace-nowrap">
+                    Felak Suresi
+                </button>
+                <button id="tabNasSuresi"
+                        type="button"
+                        class="flex-1 py-2 px-1.5 sm:px-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-white/70 text-emeraldDeep border border-goldSoft/40 hover:bg-white whitespace-nowrap">
+                    Nas Suresi
+                </button>
+            </div>
+
+            <!-- Kaydırılabilir İçerik Alanı -->
+            <div class="p-5 overflow-y-auto space-y-5 text-emeraldDeep">
+                <!-- Ayetel Kürsi Bölümü -->
+                <div id="contentAyetelKursi" class="space-y-4">
+                    <div class="bg-white/85 border border-goldSoft/35 rounded-2xl p-4 shadow-sm">
+                        <h4 class="font-serif text-lg font-bold text-emeraldDeep mb-2">Ayetel Kürsi Türkçe okunuşu</h4>
+                        <div class="gold-divider w-20 mb-3"></div>
+                        <p class="text-sm sm:text-[15px] leading-relaxed text-emeraldDeep/90">
+                            Allâhu lâ ilâhe illâ hüvel hayyül kayyûm. Lâ te'huzühû sinetün ve lâ nevm. Lehû mâ fis-semâvâti ve mâ fil-ard. Men zellezî yeşfeu indehû illâ bi-iznih. Ya'lemü mâ beyne eydîhim ve mâ halfehüm. Ve lâ yuhîtûne bi-şey'in min ilmihî illâ bimâ şâe. Vesia kürsiyyühüs-semâvâti vel-ard. Ve lâ yeûdühû hıfzuhumâ ve hüvel aliyyül azîm.
+                        </p>
+                        <p class="text-xs italic text-emeraldMain/85 mt-3 pt-3 border-t border-goldSoft/25 leading-relaxed">
+                            Türkçe harflerle okunuş yalnızca yardımcıdır. Doğru okuyuş için ayeti bir hocadan ya da güvenilir bir kayıttan dinleyerek öğrenmek gerekir.
+                        </p>
+                    </div>
+
+                    <div class="bg-white/85 border border-goldSoft/35 rounded-2xl p-4 shadow-sm">
+                        <h4 class="font-serif text-lg font-bold text-emeraldDeep mb-2">Ayetel Kürsi'nin anlamı</h4>
+                        <div class="gold-divider w-20 mb-3"></div>
+                        <p class="text-sm sm:text-[15px] leading-relaxed text-emeraldDeep/90">
+                            Allah'tan başka ilah yoktur. O, diridir; her şeyi ayakta tutan ve yöneten O'dur. O'nu ne uyuklama tutar ne uyku. Göklerde ve yerde ne varsa O'nundur. O'nun izni olmadan katında kim şefaat edebilir? O, kulların önlerindekini ve arkalarındakini bilir. Onlar O'nun ilminden, ancak O'nun dilediği kadarını kavrayabilir. O'nun kürsüsü gökleri ve yeri kuşatmıştır. Onları koruyup gözetmek O'na ağır gelmez. O, yücedir, büyüktür.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Felak Suresi Bölümü -->
+                <div id="contentFelakSuresi" class="hidden space-y-4">
+                    <div class="bg-white/85 border border-goldSoft/35 rounded-2xl p-4 shadow-sm">
+                        <h4 class="font-serif text-lg font-bold text-emeraldDeep mb-2">Felak Suresi Arapça Okunuşu</h4>
+                        <div class="gold-divider w-20 mb-3"></div>
+                        <div class="text-sm sm:text-[15px] leading-relaxed text-emeraldDeep/90 space-y-2.5">
+                            <p class="font-medium text-emeraldMain">Bismillahirrahmânirrahîm.</p>
+                            <p class="leading-loose">
+                                Kul e'ûzü birabbil felak<br>
+                                Min şerri mâ halak<br>
+                                Ve min şerri ğasikın izâ vekab<br>
+                                Ve min şerrinneffâsâti fil'ukad<br>
+                                Ve min şerri hâsidin izâ hased
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/85 border border-goldSoft/35 rounded-2xl p-4 shadow-sm">
+                        <h4 class="font-serif text-lg font-bold text-emeraldDeep mb-2">Felak Suresi Türkçe Anlamı</h4>
+                        <div class="gold-divider w-20 mb-3"></div>
+                        <div class="text-sm sm:text-[15px] leading-relaxed text-emeraldDeep/90 space-y-2">
+                            <p class="font-medium text-emeraldMain">Rahmân ve Rahîm olan Allah'ın ismiyle.</p>
+                            <p>De ki: "Sığınırım o sabahın Rabbine,</p>
+                            <p>Yarattığı şeylerin şerrinden,</p>
+                            <p>Karanlığı çöküp bastırdığında bir gecenin şerrinden,</p>
+                            <p>o düğümlere üfleyen üfürükçülerin şerrinden</p>
+                            <p>ve kıskançlık gösterdiğinde bir kıskancın şerrinden!"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nas Suresi Bölümü -->
+                <div id="contentNasSuresi" class="hidden space-y-4">
+                    <div class="bg-white/85 border border-goldSoft/35 rounded-2xl p-4 shadow-sm">
+                        <h4 class="font-serif text-lg font-bold text-emeraldDeep mb-2">Nas Suresi Arapça Okunuşu</h4>
+                        <div class="gold-divider w-20 mb-3"></div>
+                        <div class="text-sm sm:text-[15px] leading-relaxed text-emeraldDeep/90 space-y-2.5">
+                            <p class="font-medium text-emeraldMain">Bismillahirrahmânirrahîm.</p>
+                            <p class="leading-loose">
+                                Kul e'ûżu birabbinnâs.<br>
+                                Melikinnâs.<br>
+                                İlâhinnâs.<br>
+                                Min şerrilvesvâsil ḣannâs.<br>
+                                Elleżî yuvesvisu fî sudûrinnâs.<br>
+                                Minelcinneti vennâs.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/85 border border-goldSoft/35 rounded-2xl p-4 shadow-sm">
+                        <h4 class="font-serif text-lg font-bold text-emeraldDeep mb-2">Nas Suresi Türkçe Anlamı</h4>
+                        <div class="gold-divider w-20 mb-3"></div>
+                        <div class="text-sm sm:text-[15px] leading-relaxed text-emeraldDeep/90 space-y-2">
+                            <p class="font-medium text-emeraldMain">Rahman ve Rahim olan Allah'ın adıyla</p>
+                            <p>De ki: Sığınırım ben insanların Rabbine,</p>
+                            <p>İnsanların hükümdarına,</p>
+                            <p>İnsanların ilahına,</p>
+                            <p>O sinsi vesvesecinin şerrinden.</p>
+                            <p>O ki, insanların göğüslerine vesveseler fısıldar.</p>
+                            <p>Gerek cinlerden, gerek insanlardan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
         (function () {
             "use strict";
@@ -531,6 +671,16 @@
                 const resetModal = document.getElementById("resetModal");
                 const cancelResetBtn = document.getElementById("cancelResetBtn");
                 const confirmResetBtn = document.getElementById("confirmResetBtn");
+
+                const openPrayersBtn = document.getElementById("openPrayersBtn");
+                const prayersModal = document.getElementById("prayersModal");
+                const closePrayersBtn = document.getElementById("closePrayersBtn");
+                const tabAyetelKursi = document.getElementById("tabAyetelKursi");
+                const tabFelakSuresi = document.getElementById("tabFelakSuresi");
+                const tabNasSuresi = document.getElementById("tabNasSuresi");
+                const contentAyetelKursi = document.getElementById("contentAyetelKursi");
+                const contentFelakSuresi = document.getElementById("contentFelakSuresi");
+                const contentNasSuresi = document.getElementById("contentNasSuresi");
 
                 const headerInstallBtn = document.getElementById("headerInstallBtn");
                 const iosInstallHint = document.getElementById("iosInstallHint");
@@ -787,6 +937,75 @@
                         } catch (err) {
                             // Sessizce geç
                         }
+                    });
+                }
+
+                // 9.5 Ayetel Kürsi & Nas Suresi Modal Kontrolü
+                function openPrayersModal() {
+                    if (!prayersModal) return;
+                    prayersModal.classList.remove("hidden");
+                    prayersModal.classList.add("flex");
+                    try {
+                        if (vibEnabled && navigator.vibrate) {
+                            navigator.vibrate(20);
+                        }
+                    } catch (err) {
+                        // Sessizce geç
+                    }
+                }
+
+                function closePrayersModal() {
+                    if (!prayersModal) return;
+                    prayersModal.classList.add("hidden");
+                    prayersModal.classList.remove("flex");
+                }
+
+                function selectPrayerTab(tabName) {
+                    const activeClass = "flex-1 py-2 px-1.5 sm:px-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-emeraldDeep text-creamLight shadow-sm whitespace-nowrap";
+                    const inactiveClass = "flex-1 py-2 px-1.5 sm:px-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-white/70 text-emeraldDeep border border-goldSoft/40 hover:bg-white whitespace-nowrap";
+
+                    contentAyetelKursi.classList.add("hidden");
+                    contentFelakSuresi.classList.add("hidden");
+                    contentNasSuresi.classList.add("hidden");
+
+                    tabAyetelKursi.className = inactiveClass;
+                    tabFelakSuresi.className = inactiveClass;
+                    tabNasSuresi.className = inactiveClass;
+
+                    if (tabName === "ayetelkursi") {
+                        contentAyetelKursi.classList.remove("hidden");
+                        tabAyetelKursi.className = activeClass;
+                    } else if (tabName === "felak") {
+                        contentFelakSuresi.classList.remove("hidden");
+                        tabFelakSuresi.className = activeClass;
+                    } else {
+                        contentNasSuresi.classList.remove("hidden");
+                        tabNasSuresi.className = activeClass;
+                    }
+                }
+
+                if (openPrayersBtn) openPrayersBtn.addEventListener("click", openPrayersModal);
+                if (closePrayersBtn) closePrayersBtn.addEventListener("click", closePrayersModal);
+                if (prayersModal) {
+                    prayersModal.addEventListener("click", function (e) {
+                        if (e.target === prayersModal) {
+                            closePrayersModal();
+                        }
+                    });
+                }
+                if (tabAyetelKursi) {
+                    tabAyetelKursi.addEventListener("click", function () {
+                        selectPrayerTab("ayetelkursi");
+                    });
+                }
+                if (tabFelakSuresi) {
+                    tabFelakSuresi.addEventListener("click", function () {
+                        selectPrayerTab("felak");
+                    });
+                }
+                if (tabNasSuresi) {
+                    tabNasSuresi.addEventListener("click", function () {
+                        selectPrayerTab("nas");
                     });
                 }
 
